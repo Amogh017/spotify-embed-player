@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Listen on Spotify (No OAuth)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🎧</div>
+      <div class="title">
+        <h1>Play Spotify Inside This Page</h1>
+        <p class="muted">No login on your site. Paste a link or pick a playlist. Playback depends on the listener’s Spotify account/region.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card controls">
+      <div class="input-row">
+        <div class="field with-icon">
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18"><path d="M10 2a8 8 0 0 1 6.32 12.906l4.387 4.387-1.414 1.414-4.387-4.387A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z" fill="currentColor"/></svg>
+          <input id="spotifyUrl" placeholder="Paste a Spotify link (track / album / playlist / artist / show / episode)" />
+        </div>
+
+        <div class="row gap">
+          <label class="select">
+            <span>Theme</span>
+            <select id="theme">
+              <option value="dark" selected>Dark</option>
+              <option value="light">Light</option>
+            </select>
+          </label>
+
+          <label class="select">
+            <span>Height</span>
+            <select id="height">
+              <option value="152">Compact</option>
+              <option value="232" selected>Medium</option>
+              <option value="352">Large</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <button id="loadBtn" class="btn primary">Load</button>
+          <button id="toggleBtn" class="btn ghost" disabled>Play / Pause</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card quickpicks">
+      <div class="section-head">
+        <h2>Quick Picks</h2>
+        <div class="hint">Click to switch the embed instantly.</div>
+      </div>
+      <div id="chips" class="chips"></div>
+    </section>
+
+    <section class="card embed-wrap">
+      <div id="embed-iframe" class="embed"></div>
+    </section>
+
+    <details class="tips">
+      <summary>Need sample links?</summary>
+      <ul class="samples">
+        <li><a href="#" data-demo="https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M">Today’s Top Hits (playlist)</a></li>
+        <li><a href="#" data-demo="https://open.spotify.com/track/7ouMYWpwJ422jRcDASZB7P">Sample track</a></li>
+        <li><a href="#" data-demo="https://open.spotify.com/album/6eUW0wxWtzkFxaU4zwR7xd">Sample album</a></li>
+      </ul>
+    </details>
+  </main>
+
+  <!-- Spotify iFrame API (required) -->
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+  <script type="module" src="./embed.js"></script>
+</body>
+</html>
